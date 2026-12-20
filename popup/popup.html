@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>图片嗅探器</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="titleRow">
+      <span class="logo">🖼️</span>
+      <span id="tabTitle" class="tabTitle">读取中…</span>
+      <span class="spacer"></span>
+      <button id="optionsBtn" class="iconBtn" title="打开设置">⚙</button>
+      <button id="rescanBtn" class="iconBtn" title="重新扫描当前页面">⟳</button>
+    </div>
+    <div class="statusRow">
+      <span id="statusText">就绪</span>
+      <span id="countText" class="muted"></span>
+    </div>
+  </header>
+
+  <section class="filterBar">
+    <div id="formatChips" class="chips"></div>
+    <div class="filters">
+      <input id="searchInput" type="search" placeholder="搜索名称 / URL / 描述" />
+      <label class="numLabel">宽≥ <input id="minW" type="number" min="0" placeholder="0" /></label>
+      <label class="numLabel">高≥ <input id="minH" type="number" min="0" placeholder="0" /></label>
+      <label class="chk"><input type="checkbox" id="hideTiny" /> 隐藏小于40px</label>
+      <span class="spacer"></span>
+      <button id="selectAllBtn" class="miniBtn">全选</button>
+      <button id="clearSelBtn" class="miniBtn">清空</button>
+      <button id="invertSelBtn" class="miniBtn">反选</button>
+    </div>
+  </section>
+
+  <main id="list" class="list"></main>
+
+  <footer class="bottom">
+    <div class="convRow">
+      <label>输出
+        <select id="formatSel">
+          <option value="original">原格式</option>
+          <option value="png">PNG</option>
+          <option value="jpeg">JPEG</option>
+          <option value="webp">WebP</option>
+        </select>
+      </label>
+      <label id="qualityWrap" class="hidden">质量
+        <input id="quality" type="range" min="30" max="100" value="92" />
+        <span id="qualityVal">92</span>
+      </label>
+      <label>缩放
+        <select id="scaleSel">
+          <option value="none">不缩放</option>
+          <option value="percent">按百分比</option>
+          <option value="maxWidth">限最大宽</option>
+        </select>
+      </label>
+      <label id="scaleWrap" class="hidden">
+        <span id="scaleHint">%</span>
+        <input id="scaleVal" type="number" min="1" value="100" />
+      </label>
+    </div>
+    <div class="actionRow">
+      <span id="selInfo" class="muted">已选 0</span>
+      <span class="spacer"></span>
+      <button id="downloadBtn" class="primary">下载所选</button>
+    </div>
+    <div id="progress" class="progress hidden"><span id="progressText"></span></div>
+  </footer>
+
+  <div id="errorModal" class="modal hidden">
+    <div class="modalCard">
+      <div class="modalHead"><span>部分项目失败</span><button id="errorClose" class="iconBtn">✕</button></div>
+      <div id="errorList" class="errorList"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
